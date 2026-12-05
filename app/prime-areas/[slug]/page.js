@@ -3,6 +3,7 @@ import ResponsiveNavbar from "../../../components/ResponsiveNavbar";
 import { readAreas, sanitizeAreaHtml } from "../../../lib/areas.js";
 import { getImageSrc } from "../../../lib/get-image-src";
 import { readProperties } from "../../../lib/properties";
+import { isSoldProperty } from "../../../lib/property-visibility.js";
 import { localizePath } from "../../../lib/locale";
 import { getRequestLocale } from "../../../lib/server-locale";
 
@@ -106,24 +107,30 @@ export default async function PrimeAreaDetailPage({ params }) {
     );
   }
 
-  const relatedProperties = properties.filter((property) => property.owner === owner && areaMatchesProperty(area, property));
-  const highlights = area.bullet_points || area.notes || [];
-  const articleBody = sanitizeAreaHtml(area.content_body || "");
+  const relatedProperties = properties.filter((property) => property.owner === owner && areaMatchesProperty(area, property) && !isSoldProperty(property));
+  const fa = locale === "fa" && area.fa;
+  const t = fa ? { ...area, ...area.fa } : area;
+  const L = locale === "fa"
+    ? { eyebrow: "تحلیل منطقه", back: "بازگشت به مناطق", facts: "نکات کلیدی", overview: "سبک زندگی", invest: "دیدگاه سرمایه‌گذاری", related: "املاک موجود", available: `املاک موجود در ${area.area_name}`, asOf: "به‌روزرسانی", guide: "راهنمای منطقه", guideTitle: `زندگی در ${area.area_name}`, analysis: "تحلیل بازار" }
+    : { eyebrow: "Prime Area Insight", back: "Back to Prime Areas", facts: "Key figures", overview: "Lifestyle", invest: "Investment view", related: "Related Listings", available: `Available properties in ${area.area_name}`, asOf: "Updated", guide: "Area guide", guideTitle: `Living in ${area.area_name}`, analysis: "Market analysis" };
+  const highlights = t.bullet_points || area.notes || [];
+  const articleBody = sanitizeAreaHtml(t.content_body || "");
   const featuredImage = getImageSrc(area);
   const homeHref = "/";
   const backHref = `${homeHref}#areas`;
 
   return (
-    <main className="luxury-page listings-page">
+    <main className={`luxury-page listings-page ${locale === "fa" ? "rtl" : ""}`}>
       <NavBar owner={owner} locale={locale} />
       <div className="content-shell listings-page-shell">
         <section className="section listings-intro-section">
           <div className="section-header centered listings-page-header">
-            <p className="section-eyebrow">Prime Area Insight</p>
-            <h1>{area.hero_title || area.area_name}</h1>
-            <p className="section-text">{area.excerpt || area.short_description || area.note}</p>
+            <p className="section-eyebrow">{L.eyebrow}</p>
+            <h1>{t.hero_title || area.area_name}</h1>
+            <p className="section-text">{t.excerpt || area.short_description || area.note}</p>
+            {area.insight_as_of ? <p className="section-text area-insight-asof">{L.asOf}: {locale === "fa" ? "دسامبر ۲۰۲۶" : area.insight_as_of}</p> : null}
             <a className="back-to-listings-link" href={backHref}>
-              Back to Prime Areas
+              {L.back}
             </a>
           </div>
         </section>
@@ -135,16 +142,38 @@ export default async function PrimeAreaDetailPage({ params }) {
               style={featuredImage ? { backgroundImage: `url("${featuredImage}")` } : undefined}
             ></div>
             <div className="prime-area-detail-copy">
-              <p className="section-eyebrow">{area.short_title || area.area_name}</p>
+              <p className="section-eyebrow">{t.short_title || area.area_name}</p>
               <h2>{area.area_name}</h2>
-              {paragraphs(area.excerpt || area.full_description).map((text) => (
+              {paragraphs(t.lifestyle_text || t.full_description).map((text) => (
                 <p key={text}>{text}</p>
               ))}
             </div>
           </div>
         </section>
 
+        {t.guide?.length ? (
+          <section className="section area-guide-section">
+            <div className="section-header centered">
+              <p className="section-eyebrow">{L.guide}</p>
+              <h2>{L.guideTitle}</h2>
+            </div>
+            <div className="area-guide-grid">
+              {t.guide.map((group) => (
+                <article className="area-guide-card" key={group.title}>
+                  <h3>{group.title}</h3>
+                  <ul>
+                    {group.items.map((item) => <li key={item}>{item}</li>)}
+                  </ul>
+                </article>
+              ))}
+            </div>
+          </section>
+        ) : null}
+
         <section className="section prime-area-article-section">
+          <div className="section-header centered">
+            <p className="section-eyebrow">{L.analysis}</p>
+          </div>
           <div className="prime-area-article-layout">
             <article className="prime-area-article">
               <div className="prime-area-article-body" dangerouslySetInnerHTML={{ __html: articleBody }} />
@@ -152,8 +181,8 @@ export default async function PrimeAreaDetailPage({ params }) {
             <aside className="prime-area-sidebar">
               {highlights.length ? (
                 <article className="contact-card prime-area-insight-card">
-                  <p className="section-eyebrow">Quick Facts</p>
-                  <h3>{area.area_name} highlights</h3>
+                  <p className="section-eyebrow">{L.facts}</p>
+                  <h3>{area.area_name}</h3>
                   <div className="area-note-list">
                     {highlights.map((highlight) => (
                       <span key={highlight}>{highlight}</span>
@@ -162,16 +191,8 @@ export default async function PrimeAreaDetailPage({ params }) {
                 </article>
               ) : null}
               <article className="contact-card prime-area-insight-card">
-                <p className="section-eyebrow">Editorial Guide</p>
-                <h3>Area overview</h3>
-                {paragraphs(area.lifestyle_text || area.short_description).map((text) => (
-                  <p key={text}>{text}</p>
-                ))}
-              </article>
-              <article className="contact-card prime-area-insight-card">
-                <p className="section-eyebrow">Market Perspective</p>
-                <h3>Investment analysis</h3>
-                {paragraphs(area.investment_analysis || area.full_description).map((text) => (
+                <p className="section-eyebrow">{L.invest}</p>
+                {paragraphs(t.investment_analysis || area.full_description).map((text) => (
                   <p key={text}>{text}</p>
                 ))}
               </article>
@@ -182,8 +203,8 @@ export default async function PrimeAreaDetailPage({ params }) {
         {relatedProperties.length ? (
           <section className="section listing-group">
             <div className="section-header listing-group-header">
-              <p className="section-eyebrow">Related Listings</p>
-              <h2>Available Properties in {area.area_name}</h2>
+              <p className="section-eyebrow">{L.related}</p>
+              <h2>{L.available}</h2>
             </div>
             <AreaPropertyFilters
               properties={relatedProperties}
