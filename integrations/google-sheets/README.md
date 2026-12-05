@@ -2,7 +2,7 @@
 
 The source is the existing **Dubai Listing 0521366006** workbook. New Listing is not read or deleted. Apps Script sends a strict allowlist of property fields to `dubai-listing-sync`; the website already reads these Supabase tables. No Vercel redeploy is needed for subsequent listing changes.
 
-Active source tabs are **Super Luxury**, **Palm Jumeirah**, **LUBA**, and **The Vally**. `OLGA` is not part of the automatic sync until its rows have stable, reconciled Website IDs.
+Active source tabs are **Super Luxury**, **Palm Jumeirah**, **LUBA**, and **TOWNHOUSE** (renamed from The Vally). `OLGA` is not part of the automatic sync until its rows have stable, reconciled Website IDs.
 
 ## Activation
 
