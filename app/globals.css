@@ -3750,3 +3750,6 @@ html[lang=fa] .luxury-page .advisory-copy h3 { letter-spacing: 0; font-size: 14p
   .luxury-page .advisory-shell { grid-template-columns: 1fr; }
   .luxury-page .advisory-photo { min-height: 0; aspect-ratio: 4 / 5; max-height: 560px; }
 }
+.saved-nav { white-space: nowrap; }
+@media (max-width: 760px) { .saved-nav { font-size: 12px; } }
+@media (max-width: 420px) { .brand-name { display: none; } }
