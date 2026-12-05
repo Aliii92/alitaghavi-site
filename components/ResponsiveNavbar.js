@@ -51,8 +51,9 @@ export default function ResponsiveNavbar({
     <>
       <div className="nav-shell">
         <nav className="topbar">
-          <a className="brand" href={brandHref}>
-            {brandLabel}
+          <a className="brand" href={brandHref} aria-label={brandLabel}>
+            <span className="brand-mark" aria-hidden="true">AT</span>
+            <span className="brand-name">{brandLabel}</span>
           </a>
 
           <div className="nav-links desktop-nav-links">

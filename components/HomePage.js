@@ -12,6 +12,7 @@ import { localizePath } from "../lib/locale";
 import { resolveProjectImage } from "../lib/project-images";
 
 import {getPropertyDeal} from "../lib/property-deals.js";
+import { hasRealPhoto } from "../lib/get-image-src";
 
 const whatsappNumber = "971522950316";
 const instagramUrl = "https://www.instagram.com/alitaghavi_realestate/";
@@ -791,7 +792,7 @@ export default function HomePage({ initialLocale = "en" }) {
   useEffect(() => {
     fetch("/api/properties?owner=ali")
       .then(r => { if (!r.ok) throw new Error(); return r.json(); })
-      .then(data => { const items = extractApiItems(data); setDealProperties(items); setSelectedProperties([...items.filter(p => p.featured && !getPropertyDeal(p)), ...items.filter(p => !p.featured && !getPropertyDeal(p))].slice(0, 6)); })
+      .then(data => { const items = extractApiItems(data); setDealProperties(items); const withPhotos = items.filter(hasRealPhoto); setSelectedProperties([...withPhotos.filter(p => p.featured && !getPropertyDeal(p)), ...withPhotos.filter(p => !p.featured && !getPropertyDeal(p))].slice(0, 6)); })
       .catch(() => setSelectedProperties([]));
   }, []);
 

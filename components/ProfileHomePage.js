@@ -202,7 +202,7 @@ export default function ProfileHomePage({
           <AreaPropertyFilters {...search.filtersProps} locale={locale} />
         </section>
 
-        <PropertyDealsSection properties={dealProperties} locale={locale} />
+        <PropertyDealsSection properties={dealProperties} locale={locale} requirePhoto />
         {selectedProperties.length > 0 && <section className="section" id="featured">
           <SectionHeader eyebrow={locale === "fa" ? "منتخب علی تقوی" : "THE PRIVATE COLLECTION"}
             title={locale === "fa" ? "ملک‌هایی که ارزش دیدن دارند" : "Exceptional homes. Considered choices."}
@@ -349,6 +349,33 @@ export default function ProfileHomePage({
           </div>
         </section>
       </div>
+
+      <footer className="lx-footer">
+        <div className="lx-footer-inner">
+          <div className="lx-footer-brand">
+            <span className="brand-mark" aria-hidden="true">AT</span>
+            <div>
+              <strong>Ali Taghavi</strong>
+              <p>{locale === "fa" ? "مشاور املاک لوکس دبی · پالم جمیرا و داون‌تاون" : "Prime Residential Advisor · Palm Jumeirah & Downtown Dubai"}</p>
+            </div>
+          </div>
+          <nav className="lx-footer-links" aria-label={locale === "fa" ? "لینک‌های پایین صفحه" : "Footer"}>
+            {navLinks.map((link) => (
+              <a key={`footer-${link.href}`} href={link.href}>{link.label}</a>
+            ))}
+          </nav>
+          <div className="lx-footer-contact">
+            <a href={contact.whatsappHref} target="_blank" rel="noopener noreferrer" dir="ltr">{contact.phone}</a>
+            {contact.email ? <a href={`mailto:${contact.email}`} dir="ltr">{contact.email}</a> : null}
+            <div className="lx-footer-social">
+              {socialLinks.map((item) => (
+                <a key={`footer-${item.label}`} href={item.href} target="_blank" rel="noopener noreferrer" aria-label={item.label} title={item.label}>{item.icon}</a>
+              ))}
+            </div>
+          </div>
+        </div>
+        <p className="lx-footer-legal">© 2026 Ali Taghavi · Royal Majestic Real Estate · {contact.address}</p>
+      </footer>
 
       <a className="floating-whatsapp" href={floatingWhatsappHref} target="_blank" rel="noopener noreferrer" aria-label={floatingWhatsappLabel}>
         <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">

@@ -212,31 +212,30 @@ export default function AreaPropertyCard({
       </a>
       <div className="listing-content">
         <PropertySaveActions propertyId={property.id} locale={locale} />
-        <PropertyDealBadge property={property} locale={locale} />
-        <div className="compact-card-topline">
-          <span className="listing-label">{categoryLabel}</span>
-          <span className="listing-badge">{property.building || propertyArea}</span>
-          <span className="compact-status-line">{occupancyLabel}</span>
-        </div>
+        <p className="lx-card-eyebrow">
+          {[categoryLabel, propertyArea, occupancyLabel !== copy.available ? occupancyLabel : ""].filter(Boolean).join(" · ")}
+        </p>
         <h3>
           <a className="property-card-link-shell property-card-title-link" href={detailsHref}>
             {property.building || property.title}
           </a>
         </h3>
         {specLine ? <p className="property-spec-line">{specLine}</p> : null}
-        <p className="compact-listing-detail">{[propertyArea, property.view].filter(Boolean).join(" · ")}</p>
-        <div className="price-row">
-          <span>{copy.price}</span>
-          <strong>{displayPrice}</strong>
+        {property.view ? <p className="compact-listing-detail">{property.view}</p> : null}
+        <PropertyDealBadge property={property} locale={locale} />
+        <div className="lx-card-footer">
+          <strong className="lx-card-price">{displayPrice}</strong>
+          <div className="lx-card-actions">
+            <a className="lx-text-link" href={detailsHref}>{copy.button}</a>
+            <LeadWhatsAppButton
+              className="button whatsapp-button lx-whatsapp"
+              href={buildAreaWhatsAppUrl(property, areaName, advisor, locale)}
+              lead={buildAreaLead(property, areaName, advisor, sourcePage, locale)}
+            >
+              {locale === "fa" ? "واتساپ" : "WhatsApp"}
+            </LeadWhatsAppButton>
+          </div>
         </div>
-        <a className="button secondary-button" href={detailsHref}>{copy.button}</a>
-        <LeadWhatsAppButton
-          className="button whatsapp-button"
-          href={buildAreaWhatsAppUrl(property, areaName, advisor, locale)}
-          lead={buildAreaLead(property, areaName, advisor, sourcePage, locale)}
-        >
-          {locale === "fa" ? "استعلام در واتساپ" : "Enquire on WhatsApp"}
-        </LeadWhatsAppButton>
       </div>
     </article>
   );

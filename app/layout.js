@@ -92,6 +92,11 @@ export default async function RootLayout({ children }) {
 
   return (
     <html lang={locale} dir={locale === "fa" ? "rtl" : "ltr"}>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Vazirmatn:wght@400;500;700&display=swap" />
+      </head>
       <body suppressHydrationWarning>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
         <UtmCapture />

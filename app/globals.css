@@ -3539,3 +3539,183 @@ html[lang=fa] body{font-family:Tahoma,"Segoe UI",sans-serif;line-height:1.9}html
   .property-quick-areas > span { width: 100%; }
   .property-quick-areas button { font-size: 12px; padding-inline: 12px; }
 }
+
+/* ==========================================================================
+   Quiet luxury theme (Dec 2026)
+   Ivory paper, near-black ink, one gold accent; Cormorant Garamond headings,
+   Manrope text, Vazirmatn for Persian. Mirrors the business card and the
+   LinkedIn cover. Loaded last so it overrides the earlier layers.
+   ========================================================================== */
+:root {
+  --lx-ivory: #faf8f4;
+  --lx-paper: #ffffff;
+  --lx-sand: #f3eee5;
+  --lx-ink: #161513;
+  --lx-ink-2: #3b3833;
+  --lx-muted: #746e66;
+  --lx-line: #e6dfd3;
+  --lx-gold: #a6823c;
+  --lx-gold-2: #c8a55e;
+  --lx-gold-soft: #f4ecdc;
+  --lx-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --lx-sans: "Manrope", "Segoe UI", Arial, sans-serif;
+  --lx-fa: "Vazirmatn", Tahoma, sans-serif;
+  --container: 1200px;
+}
+body { background: var(--lx-ivory); color: var(--lx-ink); font-family: var(--lx-sans); font-size: 16px; line-height: 1.7; }
+html[lang=fa] body { font-family: var(--lx-fa); line-height: 1.95; }
+h1, h2, h3 { color: var(--lx-ink); }
+a { color: inherit; }
+:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--lx-gold); outline-offset: 3px; }
+
+/* Header */
+.nav-shell { background: rgba(250, 248, 244, .92); backdrop-filter: saturate(140%) blur(10px); -webkit-backdrop-filter: saturate(140%) blur(10px); border-bottom: 1px solid var(--lx-line); box-shadow: none; }
+.topbar { min-height: 78px; }
+.brand { display: inline-flex; align-items: center; gap: 12px; color: var(--lx-ink); text-decoration: none; }
+.brand-mark { display: inline-grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--lx-gold); color: var(--lx-gold); font-family: var(--lx-serif); font-size: 18px; letter-spacing: .04em; line-height: 1; }
+.brand-name { font-family: var(--lx-sans); font-size: 13px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; }
+html[lang=fa] .brand-name { letter-spacing: .12em; }
+.nav-links a, .saved-nav { color: var(--lx-ink-2); font-size: 13.5px; font-weight: 500; letter-spacing: .01em; }
+.nav-links a:hover, .saved-nav:hover { color: var(--lx-gold); }
+.lang-link.active { color: var(--lx-gold); }
+
+/* Hero */
+.luxury-page .hero-section { min-height: 620px; background: #0e0d0b; }
+.hero-overlay { background: linear-gradient(90deg, rgba(12, 11, 9, .82) 0%, rgba(12, 11, 9, .5) 48%, rgba(12, 11, 9, .12) 100%); }
+html[lang=fa] .hero-overlay { background: linear-gradient(270deg, rgba(12, 11, 9, .82) 0%, rgba(12, 11, 9, .5) 48%, rgba(12, 11, 9, .12) 100%); }
+.luxury-page .hero-inner { padding-block: 120px 130px; }
+.hero-kicker { color: var(--lx-gold-2); font-size: 12px; font-weight: 600; letter-spacing: .32em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 14px; }
+.hero-kicker::before { content: ""; width: 44px; height: 1px; background: var(--lx-gold-2); }
+.hero-inner h1 { font-family: var(--lx-serif); font-weight: 400; font-size: clamp(2.8rem, 6vw, 5.4rem); line-height: 1.02; letter-spacing: -.01em; color: #fff; }
+html[lang=fa] .hero-inner h1 { font-family: var(--lx-fa); font-weight: 500; font-size: clamp(2rem, 4.4vw, 3.6rem); line-height: 1.55; }
+.hero-description { color: rgba(255, 255, 255, .82); font-size: 1.0625rem; max-width: 560px; }
+.button { border-radius: 2px; font-family: inherit; font-weight: 600; font-size: 14px; letter-spacing: .04em; min-height: 50px; padding-inline: 28px; transition: background .2s, color .2s, border-color .2s; }
+.hero-actions .whatsapp-button { background: var(--lx-gold-2); border-color: var(--lx-gold-2); color: #14120e; }
+.hero-actions .whatsapp-button:hover { background: #d6b773; border-color: #d6b773; }
+.hero-actions .ghost-button { border: 1px solid rgba(255, 255, 255, .55); color: #fff; background: transparent; }
+.hero-actions .ghost-button:hover { border-color: #fff; background: rgba(255, 255, 255, .08); }
+.primary-button, .property-search-button { background: var(--lx-ink); border-color: var(--lx-ink); color: #fff; }
+.primary-button:hover, .property-search-button:hover { background: var(--lx-gold); border-color: var(--lx-gold); }
+.secondary-button { background: transparent; border: 1px solid var(--lx-ink); color: var(--lx-ink); }
+.secondary-button:hover { background: var(--lx-ink); color: #fff; }
+
+/* Search */
+.luxury-page .homepage-search-section { background: var(--lx-paper); border: 1px solid var(--lx-line); border-radius: 2px; box-shadow: 0 30px 60px rgba(22, 21, 19, .07); padding: 36px 40px; }
+.homepage-search-header h2 { font-family: var(--lx-serif); font-weight: 500; font-size: 2rem; }
+.property-search-panel { border-color: var(--lx-line) !important; border-radius: 2px !important; }
+.property-search-button { border-radius: 2px !important; }
+.property-quick-areas > span { color: var(--lx-muted); }
+.property-quick-areas button { background: transparent; border: 1px solid var(--lx-line); color: var(--lx-ink-2); border-radius: 2px; }
+.property-quick-areas button:hover, .property-quick-areas button[aria-pressed="true"] { background: var(--lx-gold-soft); border-color: var(--lx-gold); color: var(--lx-ink); }
+
+/* Section headings */
+.section { padding-block: 84px; }
+.section-eyebrow { color: var(--lx-gold); font-family: var(--lx-sans); font-size: 12px; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; }
+html[lang=fa] .section-eyebrow { letter-spacing: 0; font-size: 13px; }
+.section-header h2 { font-family: var(--lx-serif); font-weight: 500; font-size: clamp(2.1rem, 3.6vw, 3.1rem); line-height: 1.12; letter-spacing: -.005em; }
+html[lang=fa] .section-header h2 { font-family: var(--lx-fa); font-weight: 600; font-size: clamp(1.6rem, 2.8vw, 2.3rem); line-height: 1.6; }
+.section-text { color: var(--lx-muted); }
+.section-header.centered h2::after { content: ""; display: block; width: 48px; height: 1px; background: var(--lx-gold); margin: 22px auto 0; }
+
+/* Cards */
+.three-column-grid { gap: 32px; }
+.listing-card, .project-card, .area-card, .contact-card, .compact-listing-card { background: var(--lx-paper); border: 1px solid var(--lx-line); border-radius: 2px; box-shadow: none; }
+.listing-card:hover, .project-card:hover, .area-card:hover { transform: translateY(-4px); box-shadow: 0 24px 50px rgba(22, 21, 19, .08); border-color: #d9cfbd; }
+.compact-listing-card { position: relative; }
+.property-card-image, .compact-listing-image { aspect-ratio: 4 / 3; height: auto; object-fit: cover; transition: transform .6s ease; }
+.property-card-link-shell { display: block; overflow: hidden; }
+.compact-listing-card:hover .property-card-image { transform: scale(1.03); }
+.compact-listing-card .listing-content { padding: 24px 26px 26px; gap: 8px; }
+.lx-card-eyebrow { margin: 0; color: var(--lx-gold); font-size: 11.5px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; }
+html[lang=fa] .lx-card-eyebrow { letter-spacing: 0; font-size: 12.5px; }
+.compact-listing-card .listing-content h3 { font-family: var(--lx-serif); font-weight: 600; font-size: 26px; line-height: 1.2; margin: 2px 0 0; }
+html[lang=fa] .compact-listing-card .listing-content h3 { font-family: var(--lx-sans); font-size: 21px; line-height: 1.5; }
+.property-card-title-link { color: var(--lx-ink); text-decoration: none; }
+.property-spec-line { color: var(--lx-ink-2); font-size: 14px; font-weight: 500; margin: 0; }
+.compact-listing-card .compact-listing-detail { color: var(--lx-muted); font-size: 14px; margin: 0; }
+.lx-card-footer { margin-top: auto; padding-top: 18px; border-top: 1px solid var(--lx-line); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.lx-card-price { font-family: var(--lx-serif); font-size: 26px; font-weight: 600; color: var(--lx-ink); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+.lx-card-actions { display: flex; align-items: center; gap: 16px; }
+.lx-text-link { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--lx-ink); text-decoration: none; border-bottom: 1px solid var(--lx-gold); padding-bottom: 2px; }
+html[lang=fa] .lx-text-link { letter-spacing: 0; }
+.lx-text-link:hover { color: var(--lx-gold); }
+.compact-listing-card .lx-whatsapp, .compact-listing-card .whatsapp-button.lx-whatsapp { min-height: 40px; padding-inline: 16px; background: transparent; color: #1e6b47; border: 1px solid #b9d7c6; font-size: 13px; }
+.compact-listing-card .lx-whatsapp:hover { background: #1e6b47; color: #fff; border-color: #1e6b47; }
+.compact-listing-card .property-save-actions { position: absolute; top: 14px; inset-inline-end: 14px; margin: 0; gap: 6px; z-index: 2; }
+.compact-listing-card .property-save-actions button { min-height: 34px; padding: 5px 12px; border-radius: 2px; background: rgba(255, 255, 255, .92); border: 0; color: var(--lx-ink); font-size: 12px; font-weight: 600; backdrop-filter: blur(6px); }
+.compact-listing-card .property-save-actions button[aria-pressed=true] { background: var(--lx-ink); color: #fff; }
+.property-deal-info { margin: 4px 0 0; }
+.property-deal-badge, .deal-urgent, .deal-distress, .deal-special, .deal-below-market { background: var(--lx-gold-soft); color: #7d5f22; border: 1px solid #e3d2ad; border-radius: 2px; font-size: 11.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding: 5px 10px; }
+html[lang=fa] .property-deal-badge { letter-spacing: 0; font-size: 12.5px; }
+.property-deal-saving { color: #7d5f22; }
+
+/* Off-plan, areas */
+.project-content h3, .area-content h3 { font-family: var(--lx-serif); font-weight: 600; font-size: 26px; }
+html[lang=fa] .project-content h3, html[lang=fa] .area-content h3 { font-family: var(--lx-fa); font-size: 20px; }
+.project-brand { color: var(--lx-gold); letter-spacing: .2em; font-size: 11.5px; font-weight: 600; text-transform: uppercase; }
+.feature-list li { color: var(--lx-ink-2); }
+.feature-list li::marker { color: var(--lx-gold); }
+.offplan-more-button { color: var(--lx-ink); border-bottom: 1px solid var(--lx-gold); text-decoration: none; font-weight: 600; letter-spacing: .04em; }
+.area-image { height: 280px; min-height: 280px; }
+
+/* Advisory */
+.advisory-shell { background: var(--lx-sand); border-radius: 2px; border: 1px solid var(--lx-line); }
+.advisory-copy h2 { font-family: var(--lx-serif); font-weight: 500; font-size: clamp(2.2rem, 3.6vw, 3.2rem); line-height: 1.1; }
+html[lang=fa] .advisory-copy h2 { font-family: var(--lx-fa); font-weight: 600; line-height: 1.6; font-size: clamp(1.6rem, 2.8vw, 2.3rem); }
+.advisory-list li::marker { color: var(--lx-gold); }
+.advisory-button { background: var(--lx-ink); color: #fff; border-color: var(--lx-ink); }
+
+/* Wealth-manager band */
+.partnership-section { padding-block: 0; }
+.partnership-note { background: var(--lx-ink); color: #f3efe7; border-radius: 2px; padding: clamp(40px, 6vw, 72px); border: 1px solid #2b2925; position: relative; }
+.partnership-note::before { content: ""; position: absolute; inset: 14px; border: 1px solid rgba(200, 165, 94, .35); pointer-events: none; }
+.partnership-note .section-eyebrow { color: var(--lx-gold-2); }
+.partnership-note h2 { color: #fff; font-family: var(--lx-serif); font-weight: 500; font-size: clamp(2rem, 3.4vw, 2.9rem); line-height: 1.15; margin: 10px 0 18px; }
+html[lang=fa] .partnership-note h2 { font-family: var(--lx-fa); font-weight: 600; line-height: 1.6; font-size: clamp(1.5rem, 2.6vw, 2.1rem); }
+.partnership-note p { color: rgba(243, 239, 231, .78); max-width: 760px; }
+.partnership-note .button { position: relative; margin-top: 18px; background: var(--lx-gold-2); border-color: var(--lx-gold-2); color: #14120e; }
+.partnership-note .button:hover { background: #d6b773; }
+
+/* Contact */
+.consultation-panel { background: var(--lx-paper); border: 1px solid var(--lx-line); border-radius: 2px; box-shadow: none; }
+.contact-card h3 { font-family: var(--lx-serif); font-weight: 600; font-size: 24px; }
+input, select, textarea { border: 1px solid var(--lx-line); border-radius: 2px; background: var(--lx-ivory); }
+input:focus, select:focus, textarea:focus { border-color: var(--lx-gold); }
+.info-block strong { color: var(--lx-gold); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; }
+html[lang=fa] .info-block strong { letter-spacing: 0; }
+.social-icon-link { border-radius: 2px; border: 1px solid var(--lx-line); color: var(--lx-ink); background: transparent; }
+.social-icon-link:hover { border-color: var(--lx-gold); color: var(--lx-gold); }
+
+/* Footer */
+.lx-footer { background: #0f0e0c; color: #d9d3c8; margin-top: 40px; padding: 64px max(5vw, 20px) 28px; }
+.lx-footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 40px; align-items: start; }
+.lx-footer-brand { display: flex; gap: 16px; align-items: flex-start; }
+.lx-footer-brand strong { display: block; color: #fff; font-size: 13px; letter-spacing: .24em; text-transform: uppercase; font-weight: 600; }
+.lx-footer-brand p { margin: 8px 0 0; color: #a49d91; font-size: 14px; }
+.lx-footer .brand-mark { border-color: var(--lx-gold-2); color: var(--lx-gold-2); flex: none; }
+.lx-footer-links { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; }
+.lx-footer-links a, .lx-footer-contact a { color: #d9d3c8; text-decoration: none; font-size: 14px; }
+.lx-footer-links a:hover, .lx-footer-contact a:hover { color: var(--lx-gold-2); }
+.lx-footer-contact { display: grid; gap: 10px; justify-items: start; }
+.lx-footer-social { display: flex; gap: 10px; margin-top: 6px; }
+.lx-footer-social a { display: inline-grid; place-items: center; width: 40px; height: 40px; border: 1px solid #3a3731; border-radius: 2px; }
+.lx-footer-social svg { width: 18px; height: 18px; fill: currentColor; }
+.lx-footer-legal { max-width: 1200px; margin: 48px auto 0; padding-top: 22px; border-top: 1px solid #2b2925; color: #7f786d; font-size: 12.5px; }
+.floating-whatsapp { box-shadow: 0 10px 30px rgba(0, 0, 0, .18); }
+
+@media (max-width: 900px) {
+  .lx-footer-inner { grid-template-columns: 1fr; gap: 28px; }
+}
+@media (max-width: 760px) {
+  .topbar { min-height: 66px; }
+  .brand-mark { width: 34px; height: 34px; font-size: 15px; }
+  .brand-name { font-size: 11.5px; letter-spacing: .18em; }
+  .luxury-page .hero-section { min-height: 520px; }
+  .luxury-page .hero-inner { padding-block: 80px 90px; }
+  .hero-inner h1 { font-size: clamp(2.4rem, 11vw, 3.2rem); line-height: 1.06; }
+  .luxury-page .homepage-search-section { padding: 24px 18px; }
+  .section { padding-block: 56px; }
+  .lx-card-footer { flex-direction: column; align-items: flex-start; }
+  .lx-card-actions { width: 100%; justify-content: space-between; }
+  .partnership-note::before { inset: 8px; }
+}
