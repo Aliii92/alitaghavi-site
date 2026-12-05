@@ -3842,3 +3842,9 @@ html[lang=fa] .lx-sold-badge { letter-spacing: 0; font-size: 12.5px; }
 .lx-card-sold-note { color: var(--lx-muted); font-size: 14px; }
 .lx-detail-sold { display: inline-block; background: var(--lx-ink); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; padding: 7px 14px; border-radius: 2px; margin-bottom: 14px; }
 html[lang=fa] .lx-detail-sold { letter-spacing: 0; }
+.area-insight-asof { font-size: 13px; color: var(--lx-muted); margin-top: -6px; }
+.prime-area-article-body h2 { font-family: var(--lx-serif); font-weight: 500; font-size: 28px; margin: 36px 0 12px; }
+html[lang=fa] .prime-area-article-body h2 { font-family: var(--lx-fa); font-weight: 600; font-size: 22px; }
+.prime-area-article-body p, .prime-area-article-body li { color: var(--lx-ink-2); line-height: 1.85; }
+.prime-area-article-body ul { padding-inline-start: 20px; }
+.prime-area-article-body li::marker { color: var(--lx-gold); }
