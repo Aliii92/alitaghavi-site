@@ -9,6 +9,7 @@ import { advisorForOwner } from "../lib/advisors.js";
 import { advisorFromPathname } from "../lib/public-context.js";
 import { getPropertyImage } from "../lib/get-image-src.js";
 import { formatPriceDisplay } from "../lib/price.js";
+import { isSoldProperty } from "../lib/property-visibility.js";
 
 const defaultWhatsAppNumber = "971522950316";
 
@@ -199,10 +200,12 @@ export default function AreaPropertyCard({
   const categoryLabel = categoryLabelForProperty(property, copy);
   const occupancyLabel = occupancyLabelForProperty(property, copy);
   const listingPath = returnTo || pathname;
+  const sold = isSoldProperty(property);
   const detailsHref = `${locale === "fa" ? "/fa" : ""}/properties/${encodeURIComponent(property.id)}${listingPath ? `?from=${encodeURIComponent(listingPath)}` : ""}`;
 
   return (
-    <article className="listing-card compact-listing-card">
+    <article className={`listing-card compact-listing-card${sold ? " is-sold" : ""}`}>
+      {sold ? <span className="lx-sold-badge">{locale === "fa" ? "فروخته شد" : "Sold"}</span> : null}
       <a className="property-card-link-shell" href={detailsHref}>
         <ProjectImage
           className="listing-image compact-listing-image property-card-image"
@@ -222,17 +225,17 @@ export default function AreaPropertyCard({
         </h3>
         {specLine ? <p className="property-spec-line">{specLine}</p> : null}
         <div className="lx-card-footer">
-          <strong className="lx-card-price">{displayPrice}</strong>
-          <LeadWhatsAppButton
+          {sold ? <span className="lx-card-sold-note">{locale === "fa" ? "این واحد فروخته شده است" : "This residence has been sold"}</span> : <strong className="lx-card-price">{displayPrice}</strong>}
+          {sold ? null : <LeadWhatsAppButton
             className="lx-wa-icon"
             href={buildAreaWhatsAppUrl(property, areaName, advisor, locale)}
             lead={buildAreaLead(property, areaName, advisor, sourcePage, locale)}
           >
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.04 2.4a9.54 9.54 0 0 0-8.2 14.43L2.4 21.6l4.92-1.29a9.47 9.47 0 0 0 4.7 1.2h.01A9.53 9.53 0 0 0 21.6 12 9.56 9.56 0 0 0 12.04 2.4Zm0 17.36a7.88 7.88 0 0 1-4.02-1.1l-.29-.17-2.9.76.78-2.82-.18-.3a7.89 7.89 0 0 1-1.21-4.2 7.83 7.83 0 0 1 7.83-7.82c2.09 0 4.06.81 5.53 2.29A7.76 7.76 0 0 1 19.4 12a7.83 7.83 0 0 1-7.36 7.76Z" /></svg>
             <span className="sr-only">WhatsApp</span>
-          </LeadWhatsAppButton>
+          </LeadWhatsAppButton>}
         </div>
-        <PropertyDealBadge property={property} locale={locale} />
+        {sold ? null : <PropertyDealBadge property={property} locale={locale} />}
       </div>
     </article>
   );

@@ -5,6 +5,7 @@ import ProjectImage from "./ProjectImage";
 import ResponsiveNavbar from "./ResponsiveNavbar";
 import { getImageSrc, hasRealPhoto } from "../lib/get-image-src";
 import { resolveProjectImage } from "../lib/project-images";
+import { isSoldProperty } from "../lib/property-visibility.js";
 
 function SectionHeader({ eyebrow, title, text, centered = true, dark = false, className = "" }) {
   return (
@@ -138,7 +139,7 @@ export default function ProfileHomePage({
 }) {
   const seen = new Set();
   const featuredList = [...dealProperties, ...selectedProperties]
-    .filter((p) => p && hasRealPhoto(p) && !seen.has(p.id) && seen.add(p.id))
+    .filter((p) => p && !isSoldProperty(p) && hasRealPhoto(p) && !seen.has(p.id) && seen.add(p.id))
     .slice(0, 6);
   const followLabel = locale === "fa" ? "ما را دنبال کنید" : "Follow us";
   const socialLinks = [
