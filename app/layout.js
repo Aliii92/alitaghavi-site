@@ -81,7 +81,7 @@ export default async function RootLayout({ children }) {
     areaServed: "Dubai",
     telephone: "+971522950316",
     email: "info@alitaghavi.ae",
-    sameAs: ["https://www.linkedin.com/in/ali-taghavi-135a1b178/", "https://www.instagram.com/alitaghavidxb/"],
+    sameAs: ["https://www.linkedin.com/in/ali-taghavi-135a1b178/", "https://www.instagram.com/alitaghavi_realestate/"],
     address: {
       "@type": "PostalAddress",
       addressLocality: "Dubai",

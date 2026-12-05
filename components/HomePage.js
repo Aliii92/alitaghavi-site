@@ -14,7 +14,7 @@ import { resolveProjectImage } from "../lib/project-images";
 import {getPropertyDeal} from "../lib/property-deals.js";
 
 const whatsappNumber = "971522950316";
-const instagramUrl = "https://www.instagram.com/alitaghavidxb/";
+const instagramUrl = "https://www.instagram.com/alitaghavi_realestate/";
 const linkedinUrl = "https://www.linkedin.com/in/ali-taghavi-135a1b178/";
 const contactEmail = "info@alitaghavi.ae";
 const briefWhatsAppText = {
