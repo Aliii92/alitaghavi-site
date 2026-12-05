@@ -62,7 +62,6 @@ function navLinks(locale = "en") {
         resale: "ریسل آف‌پلن",
         blog: "تحلیل بازار",
         areas: "مناطق برتر",
-        switch: "نگین محمدی",
         contact: "ارتباط",
         about: "درباره من"
       }
