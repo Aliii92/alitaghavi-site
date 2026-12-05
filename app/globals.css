@@ -3848,3 +3848,11 @@ html[lang=fa] .prime-area-article-body h2 { font-family: var(--lx-fa); font-weig
 .prime-area-article-body p, .prime-area-article-body li { color: var(--lx-ink-2); line-height: 1.85; }
 .prime-area-article-body ul { padding-inline-start: 20px; }
 .prime-area-article-body li::marker { color: var(--lx-gold); }
+.area-guide-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 48px; }
+.area-guide-card h3 { font-family: var(--lx-serif); font-weight: 500; font-size: 24px; margin: 0 0 12px; padding-bottom: 12px; border-bottom: 1px solid var(--lx-line); }
+html[lang=fa] .area-guide-card h3 { font-family: var(--lx-fa); font-weight: 600; font-size: 19px; }
+.area-guide-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.area-guide-card li { color: var(--lx-ink-2); font-size: 15px; line-height: 1.7; padding-inline-start: 16px; position: relative; }
+.area-guide-card li::before { content: ""; position: absolute; inset-inline-start: 0; top: .75em; width: 6px; height: 1px; background: var(--lx-gold); }
+@media (max-width: 900px) { .area-guide-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .area-guide-grid { grid-template-columns: 1fr; gap: 28px; } }

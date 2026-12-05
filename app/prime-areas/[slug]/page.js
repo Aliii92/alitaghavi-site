@@ -111,8 +111,8 @@ export default async function PrimeAreaDetailPage({ params }) {
   const fa = locale === "fa" && area.fa;
   const t = fa ? { ...area, ...area.fa } : area;
   const L = locale === "fa"
-    ? { eyebrow: "تحلیل منطقه", back: "بازگشت به مناطق", facts: "نکات کلیدی", overview: "سبک زندگی", invest: "دیدگاه سرمایه‌گذاری", related: "املاک موجود", available: `املاک موجود در ${area.area_name}`, asOf: "به‌روزرسانی" }
-    : { eyebrow: "Prime Area Insight", back: "Back to Prime Areas", facts: "Key figures", overview: "Lifestyle", invest: "Investment view", related: "Related Listings", available: `Available properties in ${area.area_name}`, asOf: "Updated" };
+    ? { eyebrow: "تحلیل منطقه", back: "بازگشت به مناطق", facts: "نکات کلیدی", overview: "سبک زندگی", invest: "دیدگاه سرمایه‌گذاری", related: "املاک موجود", available: `املاک موجود در ${area.area_name}`, asOf: "به‌روزرسانی", guide: "راهنمای منطقه", guideTitle: `زندگی در ${area.area_name}`, analysis: "تحلیل بازار" }
+    : { eyebrow: "Prime Area Insight", back: "Back to Prime Areas", facts: "Key figures", overview: "Lifestyle", invest: "Investment view", related: "Related Listings", available: `Available properties in ${area.area_name}`, asOf: "Updated", guide: "Area guide", guideTitle: `Living in ${area.area_name}`, analysis: "Market analysis" };
   const highlights = t.bullet_points || area.notes || [];
   const articleBody = sanitizeAreaHtml(t.content_body || "");
   const featuredImage = getImageSrc(area);
@@ -151,7 +151,29 @@ export default async function PrimeAreaDetailPage({ params }) {
           </div>
         </section>
 
+        {t.guide?.length ? (
+          <section className="section area-guide-section">
+            <div className="section-header centered">
+              <p className="section-eyebrow">{L.guide}</p>
+              <h2>{L.guideTitle}</h2>
+            </div>
+            <div className="area-guide-grid">
+              {t.guide.map((group) => (
+                <article className="area-guide-card" key={group.title}>
+                  <h3>{group.title}</h3>
+                  <ul>
+                    {group.items.map((item) => <li key={item}>{item}</li>)}
+                  </ul>
+                </article>
+              ))}
+            </div>
+          </section>
+        ) : null}
+
         <section className="section prime-area-article-section">
+          <div className="section-header centered">
+            <p className="section-eyebrow">{L.analysis}</p>
+          </div>
           <div className="prime-area-article-layout">
             <article className="prime-area-article">
               <div className="prime-area-article-body" dangerouslySetInnerHTML={{ __html: articleBody }} />
