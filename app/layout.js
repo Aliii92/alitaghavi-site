@@ -56,8 +56,19 @@ export async function generateMetadata() {
   const visible = requestHeaders.get("x-visible-pathname") || "/";
   const english = visible.replace(/^\/fa(?=\/|$)/, "") || "/";
   const persian = english === "/" ? "/fa" : `/fa${english}`;
-  return { ...baseMetadata, alternates: { canonical: visible, languages: { en: english, fa: persian } },
-    openGraph: { ...baseMetadata.openGraph, url: visible, locale: visible.startsWith("/fa") ? "fa_IR" : "en_US" } };
+  const isFa = visible.startsWith("/fa");
+  const faTitle = "علی تقوی | مشاور املاک لوکس دبی";
+  const faDescription = "مشاوره‌ی مبتنی بر داده برای خرید ملک آماده و آف‌پلن در پالم جمیرا، داون‌تاون و دیگر مناطق لوکس دبی.";
+  const localized = isFa
+    ? {
+        title: { default: faTitle, template: "%s | علی تقوی" },
+        description: faDescription,
+        twitter: { ...baseMetadata.twitter, title: faTitle, description: faDescription }
+      }
+    : {};
+  return { ...baseMetadata, ...localized, alternates: { canonical: visible, languages: { en: english, fa: persian } },
+    openGraph: { ...baseMetadata.openGraph, url: visible, locale: isFa ? "fa_IR" : "en_US",
+      ...(isFa ? { title: faTitle, description: faDescription, images: [{ ...baseMetadata.openGraph.images[0], alt: "خط آسمان دبی، مشاوره املاک لوکس" }] } : {}) } };
 }
 
 export default async function RootLayout({ children }) {
@@ -69,6 +80,8 @@ export default async function RootLayout({ children }) {
     url: siteUrl,
     areaServed: "Dubai",
     telephone: "+971522950316",
+    email: "info@alitaghavi.ae",
+    sameAs: ["https://www.linkedin.com/in/ali-taghavi-135a1b178/", "https://www.instagram.com/alitaghavidxb/"],
     address: {
       "@type": "PostalAddress",
       addressLocality: "Dubai",

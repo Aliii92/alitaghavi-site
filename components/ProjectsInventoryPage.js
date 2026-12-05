@@ -1,3 +1,4 @@
+import { localizeHomepageProjectCard } from "../lib/homepage-projects";
 import LeadWhatsAppButton from "./LeadWhatsAppButton";
 import AreaPropertyFilters from "./AreaPropertyFilters";
 import ResponsiveNavbar from "./ResponsiveNavbar";
@@ -80,6 +81,7 @@ function ProjectListingCard({ project, contextOwner = "ali", locale = "en" }) {
   const displayPrice = formatPriceDisplay(project.startingPrice, locale);
   const imageSrc = resolveProjectImage(project);
   const isFa = locale === "fa";
+  const localizedDescription = localizeHomepageProjectCard(project, locale).description || "";
 
   if (process.env.NODE_ENV !== "production") {
     console.log("[off-plan-project-card]", project);
@@ -97,7 +99,7 @@ function ProjectListingCard({ project, contextOwner = "ali", locale = "en" }) {
         <span className="listing-badge">{project.developer || (isFa ? "توسعه‌دهنده" : "Developer")}</span>
         <h3>{project.title || (isFa ? "پروژه بدون عنوان" : "Untitled project")}</h3>
         <p className="listing-description">{[project.area, project.subArea].filter(Boolean).join(" / ") || (isFa ? "منطقه مشخص نشده" : "Area not specified")}</p>
-        <p className="compact-listing-detail">{project.description || (isFa ? "جزئیات پروژه به‌زودی تکمیل می‌شود." : "Project details will be completed soon.")}</p>
+        {localizedDescription ? <p className="compact-listing-detail">{localizedDescription}</p> : null}
         <div className="price-row">
           <span>{isFa ? "شروع قیمت" : "Starting Price"}</span>
           <strong>{displayPrice}</strong>

@@ -248,7 +248,7 @@ export default function ProfileHomePage({
               <p className="section-eyebrow">{partnership.eyebrow}</p>
               <h2>{partnership.title}</h2>
               <p>{partnership.text}</p>
-              {partnership.href && partnership.link ? <a href={partnership.href}>{partnership.link}</a> : null}
+              {partnership.href && partnership.link ? <a className="button secondary-button" href={partnership.href} target="_blank" rel="noopener noreferrer">{partnership.link}</a> : null}
             </div>
           </section>
         ) : null}
@@ -314,8 +314,14 @@ export default function ProfileHomePage({
                 </div>
                 <div className="info-block">
                   <strong>{contact.phoneTitle}</strong>
-                  <p>{contact.phone}</p>
+                  <p dir="ltr">{contact.phone}</p>
                 </div>
+                {contact.email ? (
+                  <div className="info-block">
+                    <strong>{contact.emailTitle || "Email"}</strong>
+                    <p dir="ltr"><a href={`mailto:${contact.email}`}>{contact.email}</a></p>
+                  </div>
+                ) : null}
               </article>
 
               <article className="contact-card">

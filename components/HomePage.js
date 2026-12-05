@@ -14,7 +14,13 @@ import { resolveProjectImage } from "../lib/project-images";
 import {getPropertyDeal} from "../lib/property-deals.js";
 
 const whatsappNumber = "971522950316";
-const instagramUrl = "";
+const instagramUrl = "https://www.instagram.com/alitaghavidxb/";
+const linkedinUrl = "https://www.linkedin.com/in/ali-taghavi-135a1b178/";
+const contactEmail = "info@alitaghavi.ae";
+const briefWhatsAppText = {
+  en: "Hello Ali, I am a wealth manager / family office. Please add me to your monthly Prime Dubai Brief.",
+  fa: "سلام علی، لطفاً گزارش ماهانه‌ی بازار لوکس دبی (Prime Dubai Brief) را برایم بفرستید."
+};
 const youtubeUrl = "https://www.youtube.com/@AliTaghavi";
 
 const content = {
@@ -34,7 +40,7 @@ const content = {
       subtitle: "Curated by Ali Taghavi",
       title: "Exclusive Opportunities in Dubai's Prime Locations",
       titleLines: ["Your next chapter.", "A remarkable Dubai address."],
-      text: "Trusted by investors seeking high-value opportunities in Dubai's luxury market.",
+      text: "Data-led advice on prime Dubai property for private clients, wealth managers and family offices.",
       whatsapp: "WhatsApp Now",
       consultation: "Book Private Consultation"
     },
@@ -162,30 +168,18 @@ const content = {
       cta: "Let's discuss your goals",
       imageClass: "advisory-image"
     },
-    partnership: null,
+    partnership: {
+      eyebrow: "For Wealth Managers & Family Offices",
+      title: "A property partner your clients can rely on",
+      text:
+        "I work alongside private bankers, wealth managers and family offices whose clients hold or are considering Dubai property. Each month I share a two-page Prime Dubai Brief built on DLD transactions and the latest institutional research, and I prepare building-level due diligence on request. Your client relationship stays yours.",
+      link: "Request the monthly brief on WhatsApp"
+    },
     testimonials: {
       eyebrow: "Client Perspective",
       title: "What discerning clients value most",
-      items: [
-        {
-          quote:
-            "Ali helped us focus only on the right opportunities. His guidance saved us time, improved our confidence, and led us to a property we would not have found on our own.",
-          name: "Private Buyer",
-          role: "Palm Jumeirah Purchase"
-        },
-        {
-          quote:
-            "What stood out was the clarity. Every option was explained with real pros, risks, and investment logic. It felt like strategic advisory, not a sales pitch.",
-          name: "International Investor",
-          role: "Resale Acquisition"
-        },
-        {
-          quote:
-            "Ali understood exactly what we wanted from a Dubai investment and guided us toward a better off-plan decision than we originally considered.",
-          name: "Family Office Client",
-          role: "Luxury Off-Plan Selection"
-        }
-      ]
+      verified: false,
+      items: []
     },
     contact: {
       eyebrow: "Request a Consultation",
@@ -365,35 +359,17 @@ const content = {
       imageClass: "advisory-image"
     },
     partnership: {
-      eyebrow: "همکاری در کنار نگین محمدی",
-      title: "همراهی با یک تیم قابل اعتماد",
+      eyebrow: "برای مدیران ثروت و فمیلی‌آفیس‌ها",
+      title: "شریک ملکی قابل اعتماد برای مشتریان شما",
       text:
-        "من در کنار نگین محمدی کار می کنم تا مشتریان تجربه ای دقیق تر، پاسخگوتر و کامل تر از مشاوره دریافت کنند؛ در عین حال روند همکاری شخصی، محرمانه و بوتیک باقی بماند.",
-      link: "آشنایی با نگین محمدی"
+        "با بانکداران خصوصی، مدیران ثروت و فمیلی‌آفیس‌هایی کار می‌کنم که مشتریانشان در دبی ملک دارند یا قصد خرید دارند. هر ماه یک گزارش دوصفحه‌ای از بازار لوکس دبی بر پایه‌ی معاملات DLD و تازه‌ترین گزارش‌های نهادهای مالی منتشر می‌کنم و در صورت نیاز بررسی دقیق یک ساختمان را آماده می‌کنم. رابطه با مشتری همچنان مال شماست.",
+      link: "دریافت گزارش ماهانه در واتساپ"
     },
     testimonials: {
       eyebrow: "نظر مشتریان",
       title: "چیزی که مشتریان خاص بیشتر از همه ارزش می دانند",
-      items: [
-        {
-          quote:
-            "علی کمک کرد فقط روی فرصت های درست تمرکز کنیم. راهنمایی او هم در زمان ما صرفه جویی کرد و هم باعث شد با اطمینان بیشتری تصمیم بگیریم.",
-          name: "خریدار خصوصی",
-          role: "خرید در Palm Jumeirah"
-        },
-        {
-          quote:
-            "شفافیت در کار او فوق العاده بود. هر گزینه با مزایا، ریسک ها و منطق سرمایه گذاری توضیح داده می شد. حس مشاوره واقعی داشت، نه فروش.",
-          name: "سرمایه گذار بین المللی",
-          role: "خرید ریسل"
-        },
-        {
-          quote:
-            "علی دقیقا متوجه شد از سرمایه گذاری در دبی چه می خواهیم و ما را به سمت تصمیمی بهتر از گزینه اولیه مان هدایت کرد.",
-          name: "مشتری Family Office",
-          role: "انتخاب آف پلن لوکس"
-        }
-      ]
+      verified: false,
+      items: []
     },
     contact: {
       eyebrow: "درخواست مشاوره",
@@ -931,7 +907,7 @@ export default function HomePage({ initialLocale = "en" }) {
         photoSrc: "/ali-photo.png",
         photoAlt: "Ali Taghavi"
       }}
-      partnership={t.partnership}
+      partnership={t.partnership ? { ...t.partnership, href: `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(briefWhatsAppText[locale] || briefWhatsAppText.en)}` } : null}
       testimonials={t.testimonials}
       contact={{
         eyebrow: t.contact.eyebrow,
@@ -957,6 +933,10 @@ export default function HomePage({ initialLocale = "en" }) {
         purposes: t.contact.purposes,
         whatsappHref: `https://wa.me/${whatsappNumber}`,
         instagramHref: instagramUrl,
+        linkedinHref: linkedinUrl,
+        linkedin: "LinkedIn",
+        email: contactEmail,
+        emailTitle: locale === "fa" ? "ایمیل" : "Email",
         youtubeHref: youtubeUrl
       }}
       floatingWhatsappHref={`https://wa.me/${whatsappNumber}`}
