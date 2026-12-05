@@ -769,7 +769,12 @@ export default function HomePage({ initialLocale = "en" }) {
     ...card,
     href: localizePath(`/prime-areas/${card.slug}`, locale)
   }));
-  const projectCards = offPlanProjects.map((project) => localizeHomepageProjectCard(project, locale));
+  const projectOrder = ["the-rings", "the-peninsula-dubai-residences", "armani-beach-residences", "vela-dorchester-collection", "alba-residences", "jumeirah-asora-bay", "eywa"];
+  const projectRank = (project) => { const i = projectOrder.indexOf(project.id); return i < 0 ? projectOrder.length : i; };
+  const projectCards = [...offPlanProjects]
+    .sort((a, b) => projectRank(a) - projectRank(b))
+    .slice(0, 6)
+    .map((project) => localizeHomepageProjectCard(project, locale));
   const navLinks = [
     { href: localizePath("/ready-properties", locale), label: t.nav.featured },
     { href: localizePath("/off-plan-projects", locale), label: t.nav.projects },
