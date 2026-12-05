@@ -41,7 +41,7 @@ const content = {
       subtitle: "Curated by Ali Taghavi",
       title: "Exclusive Opportunities in Dubai's Prime Locations",
       titleLines: ["Your next chapter.", "A remarkable Dubai address."],
-      text: "Data-led advice on prime Dubai property for private clients, wealth managers and family offices.",
+      text: "Data-led advice on prime Dubai property.",
       whatsapp: "WhatsApp Now",
       consultation: "Book Private Consultation"
     },
@@ -159,7 +159,7 @@ const content = {
       headingLines: ["Investment Advisory with", "Ali Taghavi"],
       servicesTitle: "Services for Discerning Clients",
       text:
-        "Ali Taghavi works as a strategic real estate advisor for clients who want clarity, honest guidance, and stronger decision support when entering Dubai's luxury market. The goal is not to push deals, but to help you identify and secure the right opportunity with confidence.",
+        "Clear, honest advice on buying and holding prime Dubai property, from the first conversation to handover.",
       bullets: [
         "Experienced guidance from first conversation to final decision",
         "Clear market perspective built around your goals, timing, and risk profile",
@@ -171,10 +171,10 @@ const content = {
     },
     partnership: {
       eyebrow: "For Wealth Managers & Family Offices",
-      title: "A property partner your clients can rely on",
+      title: "Wealth managers and family offices:",
       text:
         "I work alongside private bankers, wealth managers and family offices whose clients hold or are considering Dubai property. Each month I share a two-page Prime Dubai Brief built on DLD transactions and the latest institutional research, and I prepare building-level due diligence on request. Your client relationship stays yours.",
-      link: "Request the monthly brief on WhatsApp"
+      link: "request the monthly Prime Dubai Brief"
     },
     testimonials: {
       eyebrow: "Client Perspective",
@@ -231,7 +231,7 @@ const content = {
       subtitle: "منتخب و هدایت شده توسط علی تقوی",
       title: "فرصت های خاص در بهترین لوکیشن های دبی",
       titleLines: ["خانه‌ای برای زندگی،", "انتخابی برای آینده."],
-      text: "با علی تقوی، املاک آماده و پروژه‌های منتخب دبی را بر اساس بودجه، سبک زندگی و هدف سرمایه‌گذاری خود بررسی کنید.",
+      text: "مشاوره‌ی دقیق و مبتنی بر داده برای املاک لوکس دبی.",
       whatsapp: "واتساپ",
       consultation: "رزرو مشاوره خصوصی"
     },
@@ -349,7 +349,7 @@ const content = {
       headingLines: ["مشاوره سرمایه‌گذاری با", "علی تقوی"],
       servicesTitle: "خدمات برای مشتریان خاص",
       text:
-        "علی تقوی به‌عنوان مشاور استراتژیک، در کنار مشتریانی قرار می‌گیرد که به‌دنبال شفافیت، راهنمایی صادقانه و پشتوانه‌ای مطمئن برای ورود به بازار لوکس دبی هستند.\nهدف فقط معرفی یک معامله نیست؛ هدف این است که به شما کمک شود فرصت مناسب را با دیدی روشن‌تر و اطمینان بیشتر شناسایی کنید و برای آن تصمیم بگیرید.",
+        "مشاوره‌ی شفاف و صادقانه برای خرید و نگهداری ملک لوکس در دبی؛ از اولین گفتگو تا تحویل.",
       bullets: [
         "همراهی از اولین گفتگو تا تصمیم نهایی",
         "تحلیل بازار متناسب با هدف، زمان‌بندی و سطح ریسک شما",
@@ -361,10 +361,10 @@ const content = {
     },
     partnership: {
       eyebrow: "برای مدیران ثروت و فمیلی‌آفیس‌ها",
-      title: "شریک ملکی قابل اعتماد برای مشتریان شما",
+      title: "مدیران ثروت و فمیلی‌آفیس‌ها:",
       text:
         "با بانکداران خصوصی، مدیران ثروت و فمیلی‌آفیس‌هایی کار می‌کنم که مشتریانشان در دبی ملک دارند یا قصد خرید دارند. هر ماه یک گزارش دوصفحه‌ای از بازار لوکس دبی بر پایه‌ی معاملات DLD و تازه‌ترین گزارش‌های نهادهای مالی منتشر می‌کنم و در صورت نیاز بررسی دقیق یک ساختمان را آماده می‌کنم. رابطه با مشتری همچنان مال شماست.",
-      link: "دریافت گزارش ماهانه در واتساپ"
+      link: "دریافت گزارش ماهانه‌ی بازار لوکس دبی"
     },
     testimonials: {
       eyebrow: "نظر مشتریان",

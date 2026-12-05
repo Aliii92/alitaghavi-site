@@ -1,10 +1,9 @@
 import Image from "next/image";
 import AreaPropertyCard from "./AreaPropertyCard";
-import PropertyDealsSection from "./PropertyDealsSection";
 import AreaPropertyFilters from "./AreaPropertyFilters";
 import ProjectImage from "./ProjectImage";
 import ResponsiveNavbar from "./ResponsiveNavbar";
-import { getImageSrc } from "../lib/get-image-src";
+import { getImageSrc, hasRealPhoto } from "../lib/get-image-src";
 import { resolveProjectImage } from "../lib/project-images";
 
 function SectionHeader({ eyebrow, title, text, centered = true, dark = false, className = "" }) {
@@ -72,12 +71,6 @@ function ProjectCard({ card }) {
       <div className="project-content">
         <p className="project-brand">{card.brand || card.developer}</p>
         <h3>{card.title}</h3>
-        <p className="project-description">{card.description}</p>
-        <ul className="feature-list">
-          {(card.features || []).map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
       </div>
     </article>
   );
@@ -93,20 +86,12 @@ function AreaCard({ card }) {
       ></div>
       <div className="area-content">
         <h3>{card.title}</h3>
-        {card.description ? <p>{card.description}</p> : null}
-        {card.bullets?.length ? (
-          <ul className="feature-list">
-            {card.bullets.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        ) : null}
       </div>
     </a>
   );
 }
 
-function AdvisorySection({ data, locale = "en" }) {
+function AdvisorySection({ data, partnership, locale = "en" }) {
   return (
     <section className="section section-advisory" id="advisory">
       <div className={`advisory-shell ${locale === "fa" ? "advisory-shell-fa" : "advisory-shell-en"}`}>
@@ -117,12 +102,11 @@ function AdvisorySection({ data, locale = "en" }) {
             <span className="nowrap-name">{data.headingLines[1]}</span>
           </h2>
           <p className="advisory-intro">{data.intro}</p>
-          <h3>{data.servicesTitle}</h3>
-          <ul className="advisory-list">
-            {data.bullets.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
+          {partnership?.title ? (
+            <p className="advisory-partner">
+              <strong>{partnership.title}</strong> {partnership.href && partnership.link ? <a href={partnership.href} target="_blank" rel="noopener noreferrer">{partnership.link} →</a> : null}
+            </p>
+          ) : null}
           <a className="button advisory-button" href="#contact">
             {data.cta}
           </a>
@@ -152,6 +136,10 @@ export default function ProfileHomePage({
   floatingWhatsappHref,
   floatingWhatsappLabel
 }) {
+  const seen = new Set();
+  const featuredList = [...dealProperties, ...selectedProperties]
+    .filter((p) => p && hasRealPhoto(p) && !seen.has(p.id) && seen.add(p.id))
+    .slice(0, 6);
   const followLabel = locale === "fa" ? "ما را دنبال کنید" : "Follow us";
   const socialLinks = [
     { href: contact.whatsappHref, label: contact.whatsapp || "WhatsApp", icon: <WhatsAppIcon />, className: "social-icon-whatsapp" },
@@ -172,7 +160,6 @@ export default function ProfileHomePage({
         <Image src="/dubai-hero.png" alt={locale === "fa" ? "خط آسمان دبی" : "Dubai skyline"} fill priority sizes="100vw" className="hero-photograph" />
         <div className="hero-overlay"></div>
         <div className="hero-inner">
-          <p className="hero-kicker">{hero.kicker}</p>
           <h1>
             {hero.titleLines[0]}
             <br />
@@ -183,8 +170,8 @@ export default function ProfileHomePage({
             <a className="button whatsapp-button" href="#property-search">
               {locale === "fa" ? "پیدا کردن ملک" : "Find a property"}
             </a>
-            <a className="button ghost-button" href={hero.consultationHref}>
-              {hero.consultationLabel}
+            <a className="lx-hero-link" href={hero.consultationHref}>
+              {hero.consultationLabel} →
             </a>
           </div>
         </div>
@@ -193,30 +180,22 @@ export default function ProfileHomePage({
       <div className="content-shell">
 
         <section className="section homepage-search-section" id="property-search">
-          <SectionHeader
-            eyebrow={search.eyebrow}
-            title={search.title}
-            text={search.text}
-            className="homepage-search-header"
-          />
           <AreaPropertyFilters {...search.filtersProps} locale={locale} />
         </section>
 
-        <PropertyDealsSection properties={dealProperties} locale={locale} requirePhoto />
-        {selectedProperties.length > 0 && <section className="section" id="featured">
-          <SectionHeader eyebrow={locale === "fa" ? "منتخب علی تقوی" : "THE PRIVATE COLLECTION"}
-            title={locale === "fa" ? "ملک‌هایی که ارزش دیدن دارند" : "Exceptional homes. Considered choices."}
-            text={locale === "fa" ? "قیمت، متراژ و چشم‌انداز را ببینید؛ جزئیات هر ملک را جداگانه بررسی کنید." : "Explore the price, space and outlook. Get to know each property in detail."} />
+        {featuredList.length > 0 && <section className="section" id="featured">
+          <SectionHeader eyebrow={locale === "fa" ? "منتخب" : "Selected"}
+            title={locale === "fa" ? "املاک منتخب" : "Featured residences"} />
           <div className="three-column-grid">
-            {selectedProperties.length ? selectedProperties.map(property => (
+            {featuredList.map(property => (
               <AreaPropertyCard key={property.id} property={property} areaName={property.area} locale={locale} sourcePage="Homepage collection" />
-            )) : featured.cards.map(card => <LocationCard key={card.title} card={card} cta={featured.cta} locale={locale} />)}
+            ))}
           </div>
-          <div className="more-options-row"><a className="button secondary-button" href={featured.moreHref}>{locale === "fa" ? "مشاهده همه املاک آماده" : "Explore ready properties"}</a></div>
+          <div className="more-options-row"><a className="lx-more-link" href={featured.moreHref}>{locale === "fa" ? "همه املاک" : "View all properties"} →</a></div>
         </section>}
 
         <section className="section" id="projects">
-          <SectionHeader eyebrow={projects.eyebrow} title={projects.title} text={projects.text} className="offplan-section-header" />
+          <SectionHeader eyebrow={projects.eyebrow} title={projects.title} className="offplan-section-header" />
           <div className="three-column-grid projects-grid">
             {projects.cards.map((card) => (
               <ProjectCard key={card.id || card.title} card={card} />
@@ -224,15 +203,15 @@ export default function ProfileHomePage({
           </div>
           {projects.moreHref ? (
             <div className="offplan-more-row">
-              <a className="offplan-more-button" href={projects.moreHref}>
-                {projects.moreLabel}
+              <a className="lx-more-link" href={projects.moreHref}>
+                {projects.moreLabel} →
               </a>
             </div>
           ) : null}
         </section>
 
         <section className="section" id="areas">
-          <SectionHeader eyebrow={areas.eyebrow} title={areas.title} text={areas.text} />
+          <SectionHeader eyebrow={areas.eyebrow} title={areas.title} />
           <div className="stack-grid">
             {areas.cards.map((card) => (
               <AreaCard key={card.href || card.title} card={card} />
@@ -240,18 +219,7 @@ export default function ProfileHomePage({
           </div>
         </section>
 
-        <AdvisorySection data={advisory} locale={locale} />
-
-        {partnership?.title ? (
-          <section className="section partnership-section">
-            <div className="partnership-note">
-              <p className="section-eyebrow">{partnership.eyebrow}</p>
-              <h2>{partnership.title}</h2>
-              <p>{partnership.text}</p>
-              {partnership.href && partnership.link ? <a className="button secondary-button" href={partnership.href} target="_blank" rel="noopener noreferrer">{partnership.link}</a> : null}
-            </div>
-          </section>
-        ) : null}
+        <AdvisorySection data={advisory} partnership={partnership} locale={locale} />
 
         {testimonials?.verified === true && testimonials?.items?.length ? (
           <section className="section section-testimonials">
@@ -271,7 +239,7 @@ export default function ProfileHomePage({
         ) : null}
 
         <section className="section section-contact" id="contact">
-          <SectionHeader eyebrow={contact.eyebrow} title={contact.title} text={contact.text} />
+          <SectionHeader eyebrow={contact.eyebrow} title={contact.title} />
 
           <div className="consultation-panel">
             <form className="consultation-form" onSubmit={contact.onSubmit}>
@@ -305,47 +273,10 @@ export default function ProfileHomePage({
               </div>
             </form>
 
-            <div className="contact-sidecards">
-              <article className="contact-card">
-                <h3>{contact.infoTitle}</h3>
-                <div className="info-block">
-                  <strong>{contact.addressTitle}</strong>
-                  <p>{contact.address}</p>
-                </div>
-                <div className="info-block">
-                  <strong>{contact.phoneTitle}</strong>
-                  <p dir="ltr">{contact.phone}</p>
-                </div>
-                {contact.email ? (
-                  <div className="info-block">
-                    <strong>{contact.emailTitle || "Email"}</strong>
-                    <p dir="ltr"><a href={`mailto:${contact.email}`}>{contact.email}</a></p>
-                  </div>
-                ) : null}
-              </article>
-
-              <article className="contact-card">
-                <h3>{contact.connectTitle}</h3>
-                <div className="contact-social-row">
-                  <span className="contact-social-label">{followLabel}</span>
-                  <div className="contact-social-icons">
-                    {socialLinks.map((item) => (
-                        <a
-                          key={item.label}
-                          className={`social-icon-link ${item.className || ""}`}
-                          href={item.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        aria-label={item.label}
-                        title={item.label}
-                      >
-                        {item.icon}
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              </article>
-            </div>
+            <p className="lx-contact-line">
+              <a href={contact.whatsappHref} target="_blank" rel="noopener noreferrer" dir="ltr">{contact.phone}</a>
+              {contact.email ? <a href={`mailto:${contact.email}`} dir="ltr">{contact.email}</a> : null}
+            </p>
           </div>
         </section>
       </div>

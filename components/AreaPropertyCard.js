@@ -213,7 +213,7 @@ export default function AreaPropertyCard({
       <div className="listing-content">
         <PropertySaveActions propertyId={property.id} locale={locale} />
         <p className="lx-card-eyebrow">
-          {[categoryLabel, propertyArea, occupancyLabel !== copy.available ? occupancyLabel : ""].filter(Boolean).join(" · ")}
+          {[propertyArea, categoryLabel !== copy.ready ? categoryLabel : ""].filter(Boolean).join(" · ")}
         </p>
         <h3>
           <a className="property-card-link-shell property-card-title-link" href={detailsHref}>
@@ -221,21 +221,18 @@ export default function AreaPropertyCard({
           </a>
         </h3>
         {specLine ? <p className="property-spec-line">{specLine}</p> : null}
-        {property.view ? <p className="compact-listing-detail">{property.view}</p> : null}
-        <PropertyDealBadge property={property} locale={locale} />
         <div className="lx-card-footer">
           <strong className="lx-card-price">{displayPrice}</strong>
-          <div className="lx-card-actions">
-            <a className="lx-text-link" href={detailsHref}>{copy.button}</a>
-            <LeadWhatsAppButton
-              className="button whatsapp-button lx-whatsapp"
-              href={buildAreaWhatsAppUrl(property, areaName, advisor, locale)}
-              lead={buildAreaLead(property, areaName, advisor, sourcePage, locale)}
-            >
-              {locale === "fa" ? "واتساپ" : "WhatsApp"}
-            </LeadWhatsAppButton>
-          </div>
+          <LeadWhatsAppButton
+            className="lx-wa-icon"
+            href={buildAreaWhatsAppUrl(property, areaName, advisor, locale)}
+            lead={buildAreaLead(property, areaName, advisor, sourcePage, locale)}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.04 2.4a9.54 9.54 0 0 0-8.2 14.43L2.4 21.6l4.92-1.29a9.47 9.47 0 0 0 4.7 1.2h.01A9.53 9.53 0 0 0 21.6 12 9.56 9.56 0 0 0 12.04 2.4Zm0 17.36a7.88 7.88 0 0 1-4.02-1.1l-.29-.17-2.9.76.78-2.82-.18-.3a7.89 7.89 0 0 1-1.21-4.2 7.83 7.83 0 0 1 7.83-7.82c2.09 0 4.06.81 5.53 2.29A7.76 7.76 0 0 1 19.4 12a7.83 7.83 0 0 1-7.36 7.76Z" /></svg>
+            <span className="sr-only">WhatsApp</span>
+          </LeadWhatsAppButton>
         </div>
+        <PropertyDealBadge property={property} locale={locale} />
       </div>
     </article>
   );
