@@ -3832,3 +3832,5 @@ html[lang=fa] .lx-more-link { letter-spacing: 0; font-size: 14px; }
   .luxury-page .homepage-search-section { margin-top: -36px; padding: 16px; }
   .area-card .area-image { height: 300px; min-height: 300px; }
 }
+.homepage-search-section .property-search-meta { display: none; }
+.compact-listing-card .lx-card-footer { flex-wrap: nowrap; flex-direction: row; }
